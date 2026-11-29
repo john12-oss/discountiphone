@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novacart iPhone Discount</title>
+    <style>
+        :root {
+            --navy-brand: #182963;
+            --blue-brand: #4b74f2;
+            --gold-star: #f5b418;
+            --primary-color: #111827;
+            --accent-color: #dc2626;
+            --success-color: #10b981;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Novacart Brand Logo Block */
+        .novacart-brand-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .novacart-wordmark {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-top: 0.45rem;
+        }
+
+        .novacart-wordmark .nova {
+            color: #111827;
+        }
+
+        .novacart-wordmark .cart {
+            color: var(--blue-brand);
+        }
+
+        .novacart-tagline {
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin-top: 0.2rem;
+            font-weight: 500;
+        }
+
+        /* Entry Sign-Up Gate */
+        .entry-gate {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(24, 41, 99, 0.96), rgba(17, 24, 39, 0.96));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .entry-gate.hidden {
+            display: none;
+        }
+
+        .gate-card {
+            background: #ffffff;
+            color: var(--text-color);
+            padding: 1.8rem;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            max-height: 94vh;
+            overflow-y: auto;
+        }
+
+        .gate-card h2 {
+            font-size: 1.35rem;
+            color: var(--primary-color);
+            margin-top: 0.9rem;
+            margin-bottom: 0.25rem;
+            text-align: center;
+        }
+
+        .gate-subtitle {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 1.1rem;
+            text-align: center;
+        }
+
+        /* Main Store Layout */
+        .store-wrapper {
+            display: none;
+        }
+
+        .store-wrapper.unlocked {
+            display: block;
+        }
+
+        header {
+            background: #ffffff;
+            color: var(--text-color);
+            padding: 1rem 1.5rem 1.6rem;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .top-nav {
+            max-width: 1120px;
+            margin: 0 auto 0.75rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--navy-brand);
+        }
+
+        .auth-area {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .user-badge {
+            background: #eff6ff;
+            color: var(--navy-brand);
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .signup-nav-btn {
+            background: var(--navy-brand);
+            color: #ffffff;
+            border: none;
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            color: var(--navy-brand);
+            margin-top: 0.65rem;
+        }
+
+        .promo-pill {
+            font-size: 0.95rem;
+            background: var(--accent-color);
+            color: #ffffff;
+            display: inline-block;
+            padding: 0.3rem 1.1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 0.45rem;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #e5e7eb;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.22rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 6px;
+            z-index: 2;
+        }
+
+        .product-img-wrap {
+            width: 100%;
+            height: 215px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+        }
+
+        .product-img-wrap img {
+            max-width: 100%;
+            max-height: 185px;
+            object-fit: contain;
+        }
+
+        .upload-btn {
+            font-size: 0.85rem;
+            color: var(--navy-brand);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .upload-btn:hover {
+            background: #dbeafe;
+        }
+
+        .stock-bar {
+            background: #ecfdf5;
+            color: #065f46;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 0.4rem 1rem;
+            border-bottom: 1px solid #d1fae5;
+            text-align: center;
+        }
+
+        .product-info {
+            padding: 1.25rem 1.35rem 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: #111827;
+        }
+
+        .product-specs {
+            font-size: 0.88rem;
+            color: #4b5563;
+            margin-bottom: 0.85rem;
+        }
+
+        .price-box {
+            margin-bottom: 1rem;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #9ca3af;
+            font-size: 0.92rem;
+            margin-right: 0.55rem;
+        }
+
+        .new-price {
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background-color: var(--navy-brand);
+            color: white;
+            border: none;
+            padding: 0.78rem;
+            font-size: 0.98rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .buy-btn:hover:not(:disabled) {
+            background-color: var(--blue-brand);
+        }
+
+        .buy-btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 14px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .timer-banner {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--accent-color);
+            padding: 0.7rem;
+            border-radius: 8px;
+            font-weight: 700;
+            margin: 0.9rem 0;
+            font-size: 1rem;
+        }
+
+        .timer-digits {
+            font-size: 1.3rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bank-details {
+            background: #f0fdf4;
+            border: 2px dashed #16a34a;
+            padding: 0.95rem;
+            margin: 0.9rem 0;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .bank-details p {
+            margin: 0.35rem 0;
+            font-size: 0.98rem;
+        }
+
+        .section-label {
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0 0.6rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 480px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 0.85rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 0.6rem 0.7rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: #ffffff;
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 64px;
+        }
+
+        .confirm-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 0.3rem;
+        }
+
+        .confirm-btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .processing-box {
+            display: none;
+            text-align: center;
+            padding: 1rem 0.5rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--navy-brand);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .receipt-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0.9rem;
+            text-align: left;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .receipt-box p {
+            margin: 0.3rem 0;
+        }
+
+        .cancel-link {
+            margin-top: 0.85rem;
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MANDATORY SIGN UP GATE BEFORE ENTERING -->
+    <div class="entry-gate" id="entryGate">
+        <div class="gate-card">
+            <div class="novacart-brand-box">
+                <svg width="78" height="78" viewBox="0 0 120 120" aria-label="Novacart Logo">
+                    <rect x="8" y="8" width="104" height="104" rx="28" fill="#182963"/>
+                    <path d="M26 36 H38 L46 72 H86 L94 46 H42" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="52" cy="86" r="6" fill="#ffffff"/>
+                    <circle cx="80" cy="86" r="6" fill="#ffffff"/>
+                    <path d="M84 18 L88 31 L101 35 L88 39 L84 52 L80 39 L67 35 L80 31 Z" fill="#f5b418"/>
+                </svg>
+                <div class="novacart-wordmark"><span class="nova">Nova</span><span class="cart">cart</span></div>
+                <div class="novacart-tagline">Shop the next big thing</div>
+            </div>
+
+            <h2 id="gateTitle">Sign Up to Enter Store</h2>
+            <p class="gate-subtitle" id="gateSubtitle">Create your buyer account to access Novacart iPhone Discount deals and save your delivery address.</p>
+
+            <form id="entrySignUpForm">
+                <div class="input-group">
+                    <label for="regName">Full Name *</label>
+                    <input type="text" id="regName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="regPhone">Phone / WhatsApp *</label>
+                        <input type="tel" id="regPhone" placeholder="e.g. 08012345678" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" placeholder="you@example.com">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="regState">State *</label>
+                        <select id="regState" required>
+                            <option value="">Select State</option>
+                            <option value="Abia">Abia</option>
+                            <option value="Abuja (FCT)">Abuja (FCT)</option>
+                            <option value="Adamawa">Adamawa</option>
+                            <option value="Akwa Ibom">Akwa Ibom</option>
+                            <option value="Anambra">Anambra</option>
+                            <option value="Bauchi">Bauchi</option>
+                            <option value="Bayelsa">Bayelsa</option>
+                            <option value="Benue">Benue</option>
+                            <option value="Borno">Borno</option>
+                            <option value="Cross River">Cross River</option>
+                            <option value="Delta">Delta</option>
+                            <option value="Ebonyi">Ebonyi</option>
+                            <option value="Edo">Edo</option>
+                            <option value="Ekiti">Ekiti</option>
+                            <option value="Enugu">Enugu</option>
+                            <option value="Gombe">Gombe</option>
+                            <option value="Imo">Imo</option>
+                            <option value="Jigawa">Jigawa</option>
+                            <option value="Kaduna">Kaduna</option>
+                            <option value="Kano">Kano</option>
+                            <option value="Katsina">Katsina</option>
+                            <option value="Kebbi">Kebbi</option>
+                            <option value="Kogi">Kogi</option>
+                            <option value="Kwara">Kwara</option>
+                            <option value="Lagos">Lagos</option>
+                            <option value="Nasarawa">Nasarawa</option>
+                            <option value="Niger">Niger</option>
+                            <option value="Ogun">Ogun</option>
+                            <option value="Ondo">Ondo</option>
+                            <option value="Osun">Osun</option>
+                            <option value="Oyo">Oyo</option>
+                            <option value="Plateau">Plateau</option>
+                            <option value="Rivers">Rivers</option>
+                            <option value="Sokoto">Sokoto</option>
+                            <option value="Taraba">Taraba</option>
+                            <option value="Yobe">Yobe</option>
+                            <option value="Zamfara">Zamfara</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="regCity">City / Area *</label>
+                        <input type="text" id="regCity" placeholder="e.g. Ikeja, Benin City" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="regAddress">Delivery Street Address & Landmark *</label>
+                    <textarea id="regAddress" placeholder="House number, street name, bus stop or nearest landmark" required></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="regPassword">Create Password *</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required>
+                </div>
+
+                <button type="submit" class="confirm-btn" style="background-color: var(--navy-brand);" id="gateSubmitBtn">Sign Up & Enter Store</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN STORE CONTENT -->
+    <div class="store-wrapper" id="storeWrapper">
+        <header>
+            <div class="top-nav">
+                <div class="nav-brand">Novacart Official Store</div>
+                <div class="auth-area">
+                    <span class="user-badge" id="userGreeting">Buyer</span>
+                    <button type="button" class="signup-nav-btn" id="editProfileBtn">Edit Profile</button>
+                </div>
+            </div>
+
+            <div class="novacart-brand-box">
+                <svg width="74" height="74" viewBox="0 0 120 120" aria-label="Novacart Logo">
+                    <rect x="8" y="8" width="104" height="104" rx="28" fill="#182963"/>
+                    <path d="M26 36 H38 L46 72 H86 L94 46 H42" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="52" cy="86" r="6" fill="#ffffff"/>
+                    <circle cx="80" cy="86" r="6" fill="#ffffff"/>
+                    <path d="M84 18 L88 31 L101 35 L88 39 L84 52 L80 39 L67 35 L80 31 Z" fill="#f5b418"/>
+                </svg>
+                <div class="novacart-wordmark"><span class="nova">Nova</span><span class="cart">cart</span></div>
+                <div class="novacart-tagline">Shop the next big thing</div>
+            </div>
+
+            <h1>Novacart iPhone Discount</h1>
+            <div class="promo-pill">MASSIVE iPHONE DISCOUNT DEALS</div>
+        </header>
+
+        <div class="container">
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Novacart iPhone Discount. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content" id="modalBody">
+            <h2>Complete Your iPhone Order</h2>
+            <p id="selectedItemText" style="margin-top: 0.35rem; font-weight: 600; color: #374151;"></p>
+
+            <div class="timer-banner" id="timerBanner">
+                Time left to place order: <span class="timer-digits" id="countdownDisplay">10:00</span>
+            </div>
+
+            <div class="bank-details">
+                <p><strong>Bank / Wallet:</strong> OPay</p>
+                <p><strong>Account Number:</strong> 8072518859</p>
+                <p><strong>Account Name:</strong> Olamilekan oyemomi sofiulah</p>
+                <p><strong>Amount to Send:</strong> <span id="transferAmount" style="color: var(--accent-color); font-weight: 700;"></span></p>
+            </div>
+
+            <div class="section-label">Buyer Details & Delivery Address</div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="buyerName">Full Name *</label>
+                    <input type="text" id="buyerName" placeholder="Enter your full name">
+                </div>
+                <div class="input-group">
+                    <label for="buyerContact">Phone / WhatsApp *</label>
+                    <input type="tel" id="buyerContact" placeholder="e.g. 080...">
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="buyerState">Delivery State *</label>
+                    <select id="buyerState">
+                        <option value="">Select State</option>
+                        <option value="Abia">Abia</option>
+                        <option value="Abuja (FCT)">Abuja (FCT)</option>
+                        <option value="Adamawa">Adamawa</option>
+                        <option value="Akwa Ibom">Akwa Ibom</option>
+                        <option value="Anambra">Anambra</option>
+                        <option value="Bauchi">Bauchi</option>
+                        <option value="Bayelsa">Bayelsa</option>
+                        <option value="Benue">Benue</option>
+                        <option value="Borno">Borno</option>
+                        <option value="Cross River">Cross River</option>
+                        <option value="Delta">Delta</option>
+                        <option value="Ebonyi">Ebonyi</option>
+                        <option value="Edo">Edo</option>
+                        <option value="Ekiti">Ekiti</option>
+                        <option value="Enugu">Enugu</option>
+                        <option value="Gombe">Gombe</option>
+                        <option value="Imo">Imo</option>
+                        <option value="Jigawa">Jigawa</option>
+                        <option value="Kaduna">Kaduna</option>
+                        <option value="Kano">Kano</option>
+                        <option value="Katsina">Katsina</option>
+                        <option value="Kebbi">Kebbi</option>
+                        <option value="Kogi">Kogi</option>
+                        <option value="Kwara">Kwara</option>
+                        <option value="Lagos">Lagos</option>
+                        <option value="Nasarawa">Nasarawa</option>
+                        <option value="Niger">Niger</option>
+                        <option value="Ogun">Ogun</option>
+                        <option value="Ondo">Ondo</option>
+                        <option value="Osun">Osun</option>
+                        <option value="Oyo">Oyo</option>
+                        <option value="Plateau">Plateau</option>
+                        <option value="Rivers">Rivers</option>
+                        <option value="Sokoto">Sokoto</option>
+                        <option value="Taraba">Taraba</option>
+                        <option value="Yobe">Yobe</option>
+                        <option value="Zamfara">Zamfara</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="buyerCity">City / Area *</label>
+                    <input type="text" id="buyerCity" placeholder="e.g. Ikeja, Benin City">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="buyerAddress">Delivery Street Address & Landmark *</label>
+                <textarea id="buyerAddress" placeholder="House number, street name, bus stop or nearest landmark"></textarea>
+            </div>
+
+            <button type="button" class="confirm-btn" id="confirmTransferBtn">I Have Made The Transfer</button>
+            <br>
+            <button type="button" class="cancel-link" id="cancelModalBtn">Cancel</button>
+        </div>
+
+        <div class="modal-content processing-box" id="processingBox">
+            <div class="spinner"></div>
+            <h2>Processing your order...</h2>
+            <p style="color: #4b5563; margin-top: 0.4rem;">Your OPay transfer claim and delivery address have been recorded. Send your payment receipt to confirm verification.</p>
+
+            <div class="receipt-box" id="orderSummary"></div>
+
+            <button type="button" class="confirm-btn" style="margin-top: 1.2rem;" id="doneModalBtn">Done</button>
+        </div>
+    </div>
+
+    <script>
+        const PRODUCTS = [
+            { id: 'iphonexr', name: 'iPhone XR', specs: '6.1" Liquid Retina • Face ID • Factory Unlocked', oldPrice: '₦160,000', price: '₦80,000', stock: 24, file: 'iphonexr.jpg' },
+            { id: 'iphone7', name: 'iPhone 7', specs: '4.7" Retina HD • Touch ID • Factory Unlocked', oldPrice: '₦125,000', price: '₦63,000', stock: 30, file: 'iphone7.jpg' },
+            { id: 'iphone7plus', name: 'iPhone 7 Plus', specs: '5.5" Retina HD • Dual 12MP Camera • Factory Unlocked', oldPrice: '₦150,000', price: '₦75,000', stock: 22, file: 'iphone7plus.jpg' },
+            { id: 'iphonexsmax', name: 'iPhone XS Max', specs: '6.5" Super Retina OLED • Dual Camera • Factory Unlocked', oldPrice: '₦240,000', price: '₦120,000', stock: 18, file: 'iphonexsmax.jpg' },
+            { id: 'iphone11', name: 'iPhone 11', specs: '6.1" Liquid Retina • Dual Ultra-Wide Camera • Factory Unlocked', oldPrice: '₦300,000', price: '₦150,000', stock: 25, file: 'iphone11.jpg' },
+            { id: 'iphone12', name: 'iPhone 12', specs: '6.1" Super Retina XDR • 5G • Ceramic Shield', oldPrice: '₦380,000', price: '₦190,000', stock: 20, file: 'iphone12.jpg' },
+            { id: 'iphone13', name: 'iPhone 13', specs: '6.1" Super Retina XDR • A15 Bionic • Cinematic Mode', oldPrice: '₦420,000', price: '₦210,000', stock: 19, file: 'iphone13.jpg' },
+            { id: 'iphone14', name: 'iPhone 14', specs: '6.1" Super Retina XDR • Photonic Engine • Crash Detection', oldPrice: '₦500,000', price: '₦250,000', stock: 16, file: 'iphone14.jpg' },
+            { id: 'iphone15', name: 'iPhone 15', specs: '6.1" Dynamic Island • 48MP Main Camera • USB-C', oldPrice: '₦572,000', price: '₦286,000', stock: 14, file: 'iphone15.jpg' },
+            { id: 'iphone16', name: 'iPhone 16', specs: '6.1" Super Retina XDR • A18 Chip • Camera Control', oldPrice: '₦600,000', price: '₦300,000', stock: 11, file: 'iphone16.jpg' },
+            { id: 'iphone17', name: 'iPhone 17', specs: '6.3" ProMotion Display • Next-Gen A19 • Apple Intelligence', oldPrice: '₦1,000,000', price: '₦500,000', stock: 8, file: 'iphone17.jpg' }
+        ];
+
+        const lockedPhotos = {};
+
+        function lockPhotoSelection(id) {
+            lockedPhotos[id] = true;
+            const btn = document.getElementById(`btn-${id}`);
+            const input = document.getElementById(`input-${id}`);
+            if (btn) btn.remove();
+            if (input) input.remove();
+        }
+
+        (function () {
+            const productsGrid = document.getElementById('productsGrid');
+            const stockCounts = {};
+
+            PRODUCTS.forEach((item) => {
+                stockCounts[item.id] = item.stock;
+                lockedPhotos[item.id] = false;
+
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.setAttribute('data-product-id', item.id);
+                card.innerHTML = `
+                    <span class="discount-badge">DISCOUNT</span>
+                    <div class="product-img-wrap">
+                        <img id="img-${item.id}" src="${item.file}" alt="${item.name}"
+                             onload="lockPhotoSelection('${item.id}')"
+                             onerror="this.style.display='none'">
+                        <input type="file" id="input-${item.id}" accept="image/*" style="display:none;">
+                        <button type="button" class="upload-btn" id="btn-${item.id}">Choose ${item.name} Photo</button>
+                    </div>
+                    <div class="stock-bar" id="stock-${item.id}">${item.stock} in stock</div>
+                    <div class="product-info">
+                        <div>
+                            <div class="product-title">${item.name}</div>
+                            <div class="product-specs">${item.specs}</div>
+                            <div class="price-box">
+                                <span class="old-price">${item.oldPrice}</span>
+                                <span class="new-price">${item.price}</span>
+                            </div>
+                        </div>
+                        <button type="button" class="buy-btn" data-product="${item.name}" data-price="${item.price}" data-id="${item.id}">Buy Now</button>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+
+                const btn = document.getElementById(`btn-${item.id}`);
+                const input = document.getElementById(`input-${item.id}`);
+                const img = document.getElementById(`img-${item.id}`);
+
+                if (btn && input) {
+                    btn.addEventListener('click', function () {
+                        if (lockedPhotos[item.id]) return;
+                        input.click();
+                    });
+
+                    input.addEventListener('change', function (event) {
+                        if (lockedPhotos[item.id]) return;
+                        const file = event.target.files && event.target.files[0];
+                        if (!file) return;
+
+                        img.src = URL.createObjectURL(file);
+                        img.style.display = 'block';
+                        lockPhotoSelection(item.id);
+                    });
+                }
+            });
+
+            const entryGate = document.getElementById('entryGate');
+            const storeWrapper = document.getElementById('storeWrapper');
+            const entrySignUpForm = document.getElementById('entrySignUpForm');
+            const editProfileBtn = document.getElementById('editProfileBtn');
+            const userGreeting = document.getElementById('userGreeting');
+
+            const modal = document.getElementById('checkoutModal');
+            const modalBody = document.getElementById('modalBody');
+            const processingBox = document.getElementById('processingBox');
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            const confirmBtn = document.getElementById('confirmTransferBtn');
+            const cancelBtn = document.getElementById('cancelModalBtn');
+            const doneBtn = document.getElementById('doneModalBtn');
+
+            let currentId = '';
+            let currentProduct = '';
+            let currentPrice = '';
+            let timerInterval = null;
+            let timeLeft = 600;
+
+            function unlockStore(userProfile) {
+                userGreeting.textContent = `Hi, ${userProfile.name}`;
+                entryGate.classList.add('hidden');
+                storeWrapper.classList.add('unlocked');
+            }
+
+            function checkAccessGate() {
+                const savedUser = JSON.parse(localStorage.getItem('novacart_iphone_user') || 'null');
+                if (savedUser && savedUser.name && savedUser.phone && savedUser.address) {
+                    unlockStore(savedUser);
+                } else {
+                    entryGate.classList.remove('hidden');
+                    storeWrapper.classList.remove('unlocked');
+                }
+            }
+
+            entrySignUpForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const userProfile = {
+                    name: document.getElementById('regName').value.trim(),
+                    phone: document.getElementById('regPhone').value.trim(),
+                    email: document.getElementById('regEmail').value.trim(),
+                    state: document.getElementById('regState').value,
+                    city: document.getElementById('regCity').value.trim(),
+                    address: document.getElementById('regAddress').value.trim()
+                };
+
+                localStorage.setItem('novacart_iphone_user', JSON.stringify(userProfile));
+                unlockStore(userProfile);
+            });
+
+            editProfileBtn.addEventListener('click', function () {
+                const savedUser = JSON.parse(localStorage.getItem('novacart_iphone_user') || 'null');
+                if (savedUser) {
+                    document.getElementById('regName').value = savedUser.name || '';
+                    document.getElementById('regPhone').value = savedUser.phone || '';
+                    document.getElementById('regEmail').value = savedUser.email || '';
+                    document.getElementById('regState').value = savedUser.state || '';
+                    document.getElementById('regCity').value = savedUser.city || '';
+                    document.getElementById('regAddress').value = savedUser.address || '';
+                }
+                document.getElementById('gateTitle').textContent = 'Update Your Profile';
+                document.getElementById('gateSubmitBtn').textContent = 'Save & Return to Store';
+                entryGate.classList.remove('hidden');
+            });
+
+            function fillCheckoutFromProfile() {
+                const savedUser = JSON.parse(localStorage.getItem('novacart_iphone_user') || 'null');
+                if (savedUser) {
+                    document.getElementById('buyerName').value = savedUser.name || '';
+                    document.getElementById('buyerContact').value = savedUser.phone || '';
+                    document.getElementById('buyerState').value = savedUser.state || '';
+                    document.getElementById('buyerCity').value = savedUser.city || '';
+                    document.getElementById('buyerAddress').value = savedUser.address || '';
+                }
+            }
+
+            function renderStock() {
+                Object.keys(stockCounts).forEach((id) => {
+                    const el = document.getElementById(`stock-${id}`);
+                    const btn = document.querySelector(`.buy-btn[data-id="${id}"]`);
+                    if (el) {
+                        el.textContent = `${stockCounts[id]} in stock`;
+                    }
+                    if (btn && stockCounts[id] <= 0) {
+                        btn.disabled = true;
+                        btn.textContent = 'Out of Stock';
+                    }
+                });
+            }
+
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+
+            function startCountdown() {
+                clearInterval(timerInterval);
+                timeLeft = 600;
+                confirmBtn.disabled = false;
+                countdownDisplay.textContent = formatTime(timeLeft);
+
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    countdownDisplay.textContent = formatTime(timeLeft);
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        countdownDisplay.textContent = '00:00';
+                        confirmBtn.disabled = true;
+                        alert('Time expired! The 10-minute window to place this order has ended.');
+                    }
+                }, 1000);
+            }
+
+            function openCheckout(id, productName, price) {
+                if (stockCounts[id] <= 0) return;
+
+                currentId = id;
+                currentProduct = productName;
+                currentPrice = price;
+
+                document.getElementById('selectedItemText').textContent = `${productName} — ${price}`;
+                document.getElementById('transferAmount').textContent = price;
+
+                fillCheckoutFromProfile();
+
+                modalBody.style.display = 'block';
+                processingBox.style.display = 'none';
+                modal.classList.add('active');
+
+                startCountdown();
+            }
+
+            function closeModal() {
+                clearInterval(timerInterval);
+                modal.classList.remove('active');
+            }
+
+            function processOrder() {
+                const name = document.getElementById('buyerName').value.trim();
+                const contact = document.getElementById('buyerContact').value.trim();
+                const state = document.getElementById('buyerState').value;
+                const city = document.getElementById('buyerCity').value.trim();
+                const address = document.getElementById('buyerAddress').value.trim();
+
+                if (!name || !contact || !state || !city || !address) {
+                    alert('Please fill in your name, phone number, and full delivery address before confirming.');
+                    return;
+                }
+
+                clearInterval(timerInterval);
+
+                if (stockCounts[currentId] > 0) {
+                    stockCounts[currentId] -= 1;
+                    renderStock();
+                }
+
+                const fullAddress = `${address}, ${city}, ${state}`;
+                const timestamp = new Date().toLocaleString();
+
+                const logs = JSON.parse(localStorage.getItem('novacart_iphone_orders') || '[]');
+                logs.push({
+                    product: currentProduct,
+                    amount: currentPrice,
+                    buyerName: name,
+                    buyerContact: contact,
+                    deliveryAddress: fullAddress,
+                    time: timestamp
+                });
+                localStorage.setItem('novacart_iphone_orders', JSON.stringify(logs));
+
+                document.getElementById('orderSummary').innerHTML = `
+                    <p><strong>Status:</strong> Processing your order</p>
+                    <p><strong>iPhone:</strong> ${currentProduct}</p>
+                    <p><strong>Amount:</strong> ${currentPrice}</p>
+                    <p><strong>Paid To:</strong> Olamilekan oyemomi sofiulah (OPay: 8072518859)</p>
+                    <p><strong>Buyer:</strong> ${name}</p>
+                    <p><strong>Contact:</strong> ${contact}</p>
+                    <p><strong>Delivery Address:</strong> ${fullAddress}</p>
+                    <p><strong>Time:</strong> ${timestamp}</p>
+                    <p><strong>Remaining Stock:</strong> ${stockCounts[currentId]} in stock</p>
+                `;
+
+                modalBody.style.display = 'none';
+                processingBox.style.display = 'block';
+            }
+
+            document.querySelectorAll('.buy-btn').forEach((btn) => {
+                btn.addEventListener('click', function () {
+                    openCheckout(
+                        this.getAttribute('data-id'),
+                        this.getAttribute('data-product'),
+                        this.getAttribute('data-price')
+                    );
+                });
+            });
+
+            confirmBtn.addEventListener('click', processOrder);
+            cancelBtn.addEventListener('click', closeModal);
+            doneBtn.addEventListener('click', closeModal);
+
+            window.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            checkAccessGate();
+            renderStock();
+        })();
+    </script>
+
+</body>
+</html>
